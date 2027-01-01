@@ -30,7 +30,7 @@ public class ConsoleUI {
 
     public void start() {
 
-        System.out.println("=== برنامه مدیریت کارها ===");
+        System.out.println("=== TODO MANAGEMENT SYSTEM ===");
 
         while (true) {
 
@@ -42,91 +42,91 @@ public class ConsoleUI {
                 }
 
             } catch (RuntimeException e) {
-                System.out.println("خطا: " + e.getMessage());
+                System.out.println("Error: " + e.getMessage());
             }
         }
     }
 
     private void guestMenu() {
 
-        System.out.println("\n1) ثبت نام");
-        System.out.println("2) ورود");
-        System.out.println("0) خروج");
+        System.out.println("\n1) Register");
+        System.out.println("2) Login");
+        System.out.println("0) Exit");
 
-        switch (read("انتخاب: ")) {
+        switch (read("Select an option: ")) {
 
             case "1" -> {
 
-                String username = read("نام کاربری: ");
-                String password = read("رمز عبور: ");
+                String username = read("Username: ");
+                String password = read("Password: ");
 
                 User user = auth.register(username, password);
 
                 System.out.println(
-                        "ثبت نام موفق بود: " + user.getUsername());
+                        "Registration successful: " + user.getUsername());
             }
 
             case "2" -> {
 
                 Optional<User> user = auth.login(
-                        read("نام کاربری: "),
-                        read("رمز عبور: ")
+                        read("Username: "),
+                        read("Password: ")
                 );
 
                 if (user.isPresent()) {
                     currentUser = user.get();
-                    System.out.println("خوش آمدید!");
+                    System.out.println("Welcome, " + currentUser.getUsername() + "!");
                 } else {
                     System.out.println(
-                            "نام کاربری یا رمز عبور اشتباه است.");
+                            "Invalid username or password.");
                 }
             }
 
             case "0" -> System.exit(0);
 
-            default -> System.out.println("گزینه نامعتبر است.");
+            default -> System.out.println("Invalid option.");
         }
     }
 
     private void userMenu() {
 
-        System.out.println("\nکاربر: " + currentUser.getUsername());
+        System.out.println("\nLogged in as: " + currentUser.getUsername());
 
-        System.out.println("1) ایجاد فهرست");
-        System.out.println("2) مشاهده فهرست ها");
-        System.out.println("3) حذف فهرست");
-        System.out.println("4) افزودن کار");
-        System.out.println("5) مشاهده کارهای فهرست");
-        System.out.println("6) ویرایش کار");
-        System.out.println("7) تغییر وضعیت کار");
-        System.out.println("8) حذف کار");
-        System.out.println("9) کارهای عقب افتاده");
-        System.out.println("10) خروج از حساب");
-        System.out.println("0) خروج از برنامه");
+        System.out.println("1) Create Task List");
+        System.out.println("2) View Task Lists");
+        System.out.println("3) Delete Task List");
+        System.out.println("4) Add Task");
+        System.out.println("5) View Tasks");
+        System.out.println("6) Edit Task");
+        System.out.println("7) Change Task Status");
+        System.out.println("8) Delete Task");
+        System.out.println("9) View Overdue Tasks");
+        System.out.println("10) Logout");
+        System.out.println("0) Exit Application");
 
-        switch (read("انتخاب: ")) {
+        switch (read("Select an option: ")) {
 
             case "1" -> {
 
                 TaskList list = listService.create(
                         currentUser.getId(),
-                        read("نام فهرست: ")
+                        read("Task list name: ")
                 );
 
                 System.out.println(
-                        "فهرست ایجاد شد. ID: " + list.getId());
+                        "Task list created successfully. ID: " + list.getId());
             }
 
             case "2" -> showLists();
 
             case "3" -> {
 
-                long id = readLong("شناسه فهرست: ");
+                long id = readLong("Task list ID: ");
 
                 listService.deleteEmpty(
                         currentUser.getId(), id);
 
-                System.out.println("فهرست حذف شد.");
+                System.out.println("Task list deleted successfully.");
             }
 
             case "4" -> addTask();
@@ -143,12 +143,12 @@ public class ConsoleUI {
 
             case "10" -> {
                 currentUser = null;
-                System.out.println("از حساب خارج شدید.");
+                System.out.println("You have been logged out.");
             }
 
             case "0" -> System.exit(0);
 
-            default -> System.out.println("گزینه نامعتبر است.");
+            default -> System.out.println("Invalid option.");
         }
     }
 
@@ -158,7 +158,7 @@ public class ConsoleUI {
                 listService.getAll(currentUser.getId());
 
         if (all.isEmpty()) {
-            System.out.println("هنوز فهرستی ندارید.");
+            System.out.println("You don't have any task lists yet.");
             return;
         }
 
@@ -178,9 +178,9 @@ public class ConsoleUI {
 
     private void addTask() {
 
-        long listId = readLong("شناسه فهرست: ");
+        long listId = readLong("Task list ID: ");
 
-        String title = read("عنوان کار: ");
+        String title = read("Task title: ");
 
         Priority priority = readPriority();
 
@@ -195,18 +195,18 @@ public class ConsoleUI {
         );
 
         System.out.println(
-                "کار اضافه شد. ID: " + task.getId());
+                "Task added successfully. ID: " + task.getId());
     }
 
     private void showTasks() {
 
-        long listId = readLong("شناسه فهرست: ");
+        long listId = readLong("Task list ID: ");
 
         List<Task> all = taskService.getForList(
                 currentUser.getId(), listId);
 
         if (all.isEmpty()) {
-            System.out.println("این فهرست خالی است.");
+            System.out.println("This task list is empty.");
             return;
         }
 
@@ -215,24 +215,24 @@ public class ConsoleUI {
 
     private void editTask() {
 
-        long id = readLong("شناسه کار: ");
+        long id = readLong("Task ID: ");
 
         Task old = findTask(id);
 
         String titleInput = read(
-                "عنوان جدید (خالی برای حفظ عنوان فعلی): ");
+                "New title (leave empty to keep current title): ");
 
         String title = titleInput.isBlank()
                 ? null : titleInput;
 
         String pInput = read(
-                "اولویت جدید (1 کم، 2 متوسط، 3 زیاد): ");
+                "New priority (1 Low, 2 Medium, 3 High): ");
 
         Priority priority = pInput.isBlank()
                 ? null : Priority.fromInput(pInput);
 
         String dateInput = read(
-                "مهلت جدید yyyy-MM-dd، '-' برای حذف، خالی برای حفظ: ");
+                "New due date (yyyy-MM-dd), '-' to remove, empty to keep: ");
 
         LocalDate dueDate;
 
@@ -241,7 +241,11 @@ public class ConsoleUI {
         } else if (dateInput.equals("-")) {
             dueDate = null;
         } else {
-            dueDate = LocalDate.parse(dateInput);
+            try {
+                dueDate = LocalDate.parse(dateInput);
+            } catch (DateTimeParseException e) {
+                throw new IllegalArgumentException("Invalid date format. Use yyyy-MM-dd.");
+            }
         }
 
         taskService.edit(
@@ -252,12 +256,12 @@ public class ConsoleUI {
                 dueDate
         );
 
-        System.out.println("کار ویرایش شد.");
+        System.out.println("Task updated successfully.");
     }
 
     private void changeStatus() {
 
-        long id = readLong("شناسه کار: ");
+        long id = readLong("Task ID: ");
 
         Task task = findTask(id);
 
@@ -269,26 +273,26 @@ public class ConsoleUI {
         taskService.changeStatus(
                 currentUser.getId(), id, target);
 
-        System.out.println("وضعیت تغییر کرد.");
+        System.out.println("Task status updated successfully.");
     }
 
     private void deleteTask() {
 
-        long id = readLong("شناسه کار: ");
+        long id = readLong("Task ID: ");
 
         findTask(id);
 
         String answer = read(
-                "از حذف کار مطمئن هستید؟ (y/n): ");
+                "Are you sure you want to delete this task? (y/n): ");
 
         if (answer.equalsIgnoreCase("y")) {
 
             taskService.delete(currentUser.getId(), id);
 
-            System.out.println("کار حذف شد.");
+            System.out.println("Task deleted successfully.");
 
         } else {
-            System.out.println("حذف لغو شد.");
+            System.out.println("Deletion cancelled.");
         }
     }
 
@@ -298,7 +302,7 @@ public class ConsoleUI {
                 taskService.overdue(currentUser.getId());
 
         if (overdue.isEmpty()) {
-            System.out.println("کار عقب افتاده‌ای ندارید.");
+            System.out.println("You don't have any overdue tasks.");
             return;
         }
 
@@ -332,8 +336,7 @@ public class ConsoleUI {
             }
         }
 
-        throw new IllegalArgumentException(
-                "مورد یافت نشد.");
+        throw new IllegalArgumentException("Task not found.");
     }
 
     private void printTask(Task task) {
@@ -345,29 +348,29 @@ public class ConsoleUI {
 
                 task.getTitle(),
 
-                priorityFa(task.getPriority()),
+                priorityLabel(task.getPriority()),
 
                 task.getDueDate() == null
-                        ? "بدون مهلت"
+                        ? "No due date"
                         : task.getDueDate(),
 
                 task.getStatus() == TaskStatus.DONE
-                        ? "انجام شده"
-                        : "انجام نشده"
+                        ? "Done"
+                        : "To Do"
         );
     }
 
     private Priority readPriority() {
 
         return Priority.fromInput(
-                read("اولویت (1 کم، 2 متوسط، 3 زیاد): ")
+                read("Priority (1 Low, 2 Medium, 3 High): ")
         );
     }
 
     private LocalDate readDateOptional() {
 
         String value = read(
-                "مهلت (yyyy-MM-dd) یا خالی: ");
+                "Due date (yyyy-MM-dd) or leave empty: ");
 
         if (value.isBlank()) {
             return null;
@@ -379,19 +382,19 @@ public class ConsoleUI {
         } catch (DateTimeParseException e) {
 
             throw new IllegalArgumentException(
-                    "فرمت تاریخ اشتباه است.");
+                    "Invalid date format. Use yyyy-MM-dd.");
         }
     }
 
-    private String priorityFa(Priority priority) {
+    private String priorityLabel(Priority priority) {
 
         return switch (priority) {
 
-            case LOW -> "کم";
+            case LOW -> "Low";
 
-            case MEDIUM -> "متوسط";
+            case MEDIUM -> "Medium";
 
-            case HIGH -> "زیاد";
+            case HIGH -> "High";
         };
     }
 
@@ -410,7 +413,7 @@ public class ConsoleUI {
         } catch (NumberFormatException e) {
 
             throw new IllegalArgumentException(
-                    "شناسه باید عددی باشد.");
+                    "ID must be a valid number.");
         }
     }
 }
