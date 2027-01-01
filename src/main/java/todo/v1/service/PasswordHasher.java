@@ -42,7 +42,7 @@ final class PasswordHasher {
 
         } catch (Exception e) {
             throw new IllegalStateException(
-                    "خطا در هش کردن رمز عبور", e);
+                    "Failed to hash password.", e);
         }
     }
 

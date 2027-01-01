@@ -38,7 +38,7 @@ public class TaskService {
 
         if (priority == null) {
             throw new IllegalArgumentException(
-                    "اولویت الزامی است.");
+                    "Priority is required.");
         }
 
         Task task = new Task(
@@ -74,7 +74,7 @@ public class TaskService {
 
         if (task.getStatus() == TaskStatus.DONE) {
             throw new IllegalStateException(
-                    "کار انجام‌شده قابل ویرایش نیست.");
+                    "Completed tasks cannot be edited.");
         }
 
         String cleanTitle = title == null
@@ -106,7 +106,7 @@ public class TaskService {
 
         if (task.getStatus() == newStatus) {
             throw new IllegalStateException(
-                    "کار از قبل همین وضعیت را دارد.");
+                    "Task already has this status.");
         }
 
         return tasks.save(task.withStatus(newStatus));
@@ -157,7 +157,7 @@ public class TaskService {
         Task task = tasks.findById(taskId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "مورد یافت نشد."));
+                                "Item not found."));
 
         listService.requireOwned(userId, task.getListId());
 
@@ -170,7 +170,7 @@ public class TaskService {
 
         if (clean.isEmpty() || clean.length() > 80) {
             throw new IllegalArgumentException(
-                    "عنوان باید بین ۱ تا ۸۰ نویسه باشد.");
+                    "Task title must be between 1 and 80 characters.");
         }
 
         return clean;
@@ -180,7 +180,7 @@ public class TaskService {
 
         if (date != null && date.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException(
-                    "مهلت باید امروز یا تاریخ بعد از امروز باشد.");
+                    "Due date must be today or a future date.");
         }
     }
 }

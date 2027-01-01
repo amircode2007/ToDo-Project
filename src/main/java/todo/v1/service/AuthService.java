@@ -20,17 +20,17 @@ public class AuthService {
 
         if (normalized.isEmpty()) {
             throw new IllegalArgumentException(
-                    "نام کاربری الزامی است.");
+                    "Username is required.");
         }
 
         if (password == null || password.length() < 8) {
             throw new IllegalArgumentException(
-                    "رمز عبور باید حداقل ۸ نویسه داشته باشد.");
+                    "Password must be at least 8 characters long.");
         }
 
         if (users.findByUsername(normalized).isPresent()) {
             throw new IllegalArgumentException(
-                    "این نام کاربری قبلاً ثبت شده است.");
+                    "This username is already registered.");
         }
 
         User user = new User(
