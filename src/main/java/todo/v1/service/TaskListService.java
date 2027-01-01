@@ -28,12 +28,12 @@ public class TaskListService {
 
         if (clean.isEmpty() || clean.length() > 40) {
             throw new IllegalArgumentException(
-                    "نام فهرست باید بین ۱ تا ۴۰ نویسه باشد.");
+                    "Task list name must be between 1 and 40 characters.");
         }
 
         if (lists.existsByOwnerIdAndName(userId, clean)) {
             throw new IllegalArgumentException(
-                    "این نام قبلاً استفاده شده است.");
+                    "This name is already in use.");
         }
 
         return lists.save(
@@ -65,7 +65,7 @@ public class TaskListService {
 
         if (!contained.isEmpty()) {
             throw new IllegalStateException(
-                    "فقط فهرست کاملاً خالی قابل حذف است.");
+                    "Only empty task lists can be deleted.");
         }
 
         lists.deleteById(listId);
@@ -76,11 +76,11 @@ public class TaskListService {
         TaskList list = lists.findById(listId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "مورد یافت نشد."));
+                                "Item not found."));
 
         if (list.getOwnerId() != userId) {
             throw new IllegalArgumentException(
-                    "مورد یافت نشد.");
+                    "Item not found.");
         }
 
         return list;
